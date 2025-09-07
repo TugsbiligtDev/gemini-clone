@@ -12,7 +12,6 @@ const ContextProvider = (props) => {
   const [resultData, setResultData] = useState("");
   const [error, setError] = useState("");
 
-  // SPEED OPTIMIZATION: Faster typing with word-by-word instead of character-by-character
   const delayWords = useCallback((words) => {
     let index = 0;
     const wordInterval = setInterval(() => {
@@ -24,12 +23,11 @@ const ContextProvider = (props) => {
       } else {
         clearInterval(wordInterval);
       }
-    }, 100); // 100ms per word instead of 75ms per character - MUCH faster!
+    }, 100);
 
     return wordInterval;
   }, []);
 
-  // SPEED OPTIMIZATION: Option to disable typing animation entirely
   const [typingAnimation, setTypingAnimation] = useState(true);
 
   const newChat = useCallback(() => {
@@ -61,7 +59,6 @@ const ContextProvider = (props) => {
           throw new Error("Empty response received");
         }
 
-        // SPEED OPTIMIZATION: Process response formatting
         let responseArray = response.split("**");
         let newResponse = "";
         for (let i = 0; i < responseArray.length; i++) {
@@ -76,13 +73,10 @@ const ContextProvider = (props) => {
 
         setLoading(false);
 
-        // SPEED OPTIMIZATION: Choose between instant display or fast typing
         if (typingAnimation) {
-          // Fast word-by-word typing (much faster than character-by-character)
           const words = finalResponse.split(" ");
           delayWords(words);
         } else {
-          // INSTANT display - fastest option
           setResultData(finalResponse);
         }
 
@@ -111,7 +105,7 @@ const ContextProvider = (props) => {
     newChat,
     error,
     typingAnimation,
-    setTypingAnimation, // Allow users to toggle animation
+    setTypingAnimation,
   };
 
   return (

@@ -4,19 +4,19 @@ import { Context } from "../../context/Context";
 
 const Sidebar = () => {
   const [extended, setExtended] = useState(false);
-  const [loadingPrompt, setLoadingPrompt] = useState(null); // Track which prompt is loading
+  const [loadingPrompt, setLoadingPrompt] = useState(null);
 
   const { onSent, prevPrompt, setRecentPrompt, newChat } = useContext(Context);
 
   const loadPrompt = async (prompt, index) => {
     try {
-      setLoadingPrompt(index); // Show loading state for specific prompt
+      setLoadingPrompt(index);
       setRecentPrompt(prompt);
       await onSent(prompt);
     } catch (error) {
       console.error("Error loading prompt:", error);
     } finally {
-      setLoadingPrompt(null); // Clear loading state
+      setLoadingPrompt(null);
     }
   };
 

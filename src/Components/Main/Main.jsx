@@ -11,10 +11,9 @@ const Main = () => {
     resultData,
     setInput,
     input,
-    error, // Added: error handling
+    error,
   } = useContext(Context);
 
-  // Handle Enter key press for better UX
   const handleKeyPress = (e) => {
     if (e.key === "Enter" && !e.shiftKey && input.trim()) {
       e.preventDefault();
@@ -22,7 +21,6 @@ const Main = () => {
     }
   };
 
-  // Predefined suggestion prompts for better UX
   const suggestions = [
     {
       text: "Explain quantum physics in simple terms",

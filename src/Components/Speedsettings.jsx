@@ -1,7 +1,6 @@
 import { useContext } from "react";
 import { Context } from "../../context/Context";
 
-// Add this component to your Main.jsx or create a settings panel
 const SpeedSettings = () => {
   const { typingAnimation, setTypingAnimation } = useContext(Context);
 
